@@ -3,6 +3,12 @@ WORKDIR /app
 COPY package.json package-lock.json ./
 RUN npm ci --no-audit --no-fund
 
+FROM deps AS local-fixtures
+COPY docker/migrate.mjs docker/seed-sdr.mjs ./docker/
+COPY docker/migrations ./docker/migrations
+USER node
+ENTRYPOINT ["sh", "-ec", "node docker/migrate.mjs && node docker/seed-sdr.mjs \"$@\"","seed"]
+
 FROM node:24-bookworm-slim AS build
 WORKDIR /app
 # The public address is not known here, and nothing in the build needs it:

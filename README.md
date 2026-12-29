@@ -1,3 +1,5 @@
+> **Integración de LTM Software** · [Prueba local con LinkedGrow y OpenOutbound en Docker](docker/observations.md).
+
 <div align="center">
 
 <img src="docs/images/logo.svg" alt="LinkedGrow" width="120">
