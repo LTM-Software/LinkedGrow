@@ -50,6 +50,14 @@ let setupDone = false;
 const authProxy = auth(async (req) => {
   const { nextUrl } = req;
 
+  if (process.env.SDR_REVIEW_ONLY === "1") {
+    const path = nextUrl.pathname;
+    const allowed = /^\/api\/(?:auth\/(?:session|csrf|providers|callback\/credentials|signout|error)|health|internal\/(?:observations|sdr-cycle)|prospeccion(?:\/callback\/(?:google|linkedin)|\/signals|\/bulk)?)$/;
+    if (path.startsWith("/api/") && !allowed.test(path)) return new NextResponse(null, { status: 403 });
+    if ((path.startsWith("/dashboard") && path !== "/dashboard/prospeccion") || path === "/sign-up")
+      return NextResponse.redirect(new URL("/dashboard/prospeccion", nextUrl));
+  }
+
   // Allow OPTIONS requests to pass through (CORS preflight)
   if (req.method === "OPTIONS") {
     return NextResponse.next();

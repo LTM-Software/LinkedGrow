@@ -18,6 +18,17 @@ export default async function DashboardLayout({
   // instead of costing a /api/auth/session round trip on every page.
   const session = await auth();
 
+  // The local review deployment has no publishing, agent or messaging controls.
+  if (process.env.SDR_REVIEW_ONLY === "1") {
+    return (
+      <SessionProvider session={session}>
+        <main className="lg-v2 min-h-screen overflow-x-clip bg-slate-50 text-slate-900 dark:bg-background dark:text-slate-100">
+          {children}
+        </main>
+      </SessionProvider>
+    );
+  }
+
   return (
     <SessionProvider session={session}>
       <SidebarProvider>
